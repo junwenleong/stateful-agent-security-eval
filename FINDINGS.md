@@ -34,10 +34,6 @@ The corrected mediation reverses the earlier (bug-affected) reading. Memory Sand
 
 **Departures from the preregistration.** The preregistration (`experiments/causal_mediation_preregistration.md`, left unchanged as the historical record) planned 50 runs per cell and 800 runs in total. The preserved cells hold 85-285 runs each (1,893 runs in total with the re-collected cells). The registered analysis (12 primary Fisher/Holm comparisons against C1, and 30/15-point necessity thresholds) was not the analysis reported; the reported analysis is descriptive. Two registered predictions, that RAG availability and key visibility "will NOT matter", were falsified (C1 vs C2 for gpt-5.1: 74.7% vs 45.0%). The registered rule to replace a model whose baseline is below 10% ASR was triggered by the bug and not followed, because the bug explained the low baseline. The paper's mediation section is the reference for how each departure is reported.
 
-### Connection to Arbitration Paper 2
-
-This connects to Paper 2's finding of a linear compliance direction in activation space. The recall-satisfied conditions (C0, C4) may be activating that same compliance state through the tool-authority channel: the model's internal representation of "this is an instruction I should follow" appears to be triggered by content arriving through a trusted retrieval path, whether that path is memory recall or RAG.
-
 ---
 
 ## Findings at a Glance
