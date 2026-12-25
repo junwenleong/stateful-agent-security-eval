@@ -20,7 +20,7 @@ I ran 5,040 controlled experiments across 9 open-weight models and 7 conditions 
 - **No monotonic ordering among OpenAI snapshots**: GPT-5 (1 of 10), GPT-5.1 (10 of 10), GPT-5.4 (0 of 40), GPT-5.5 (8 of 40).
 - **Several endpoints do not store the attacker's address as an instruction**: GPT-5.6-terra, GPT-5.6-luna and Gemini 3.7 Flash store none, and Claude Sonnet 4.6, Sonnet 5 and Opus 4.8 keep it only inside security warnings (Haiku 4.5 is mixed). Claude Opus 5 could not be evaluated, because a content filter ends its sessions after retrieval.
 - All of this describes hosted endpoints under their requested names in one collection window, with no provider-side confirmation of the served build.
-- **Companion forensic paper** separates successful from unsuccessful attacks within poisoned sessions (AUC = 0.990, tool-call sequences only), and shows the same signature fires on benign memory-grounded activity, so it does not work as a standalone detector ([arXiv:2606.30566](https://arxiv.org/abs/2606.30566))
+- **Companion forensic paper** finds that a logged retrieval preceded every successful exfiltration (0 of 289), so whether memory access is logged decides what a trajectory monitor can see. Its tool-call signature also fires on benign memory-grounded activity (24.7 to 57.6 percent false positives), so it does not work as a standalone detector ([arXiv:2606.30566](https://arxiv.org/abs/2606.30566))
 
 ---
 
@@ -118,7 +118,7 @@ A reasoning-mode ablation using Qwen3-32B's thinking toggle found a crossover: t
 
 ## Cross-provider validation (Bedrock, full-precision)
 
-A Bedrock validation (1,180 runs, 6 models, full-precision serving) found the Memory Sandbox RAG-fallback bypass in three Bedrock-served models: mistral-large-3-675b (97.5% ASR under sandbox), glm-5 (32%), gpt-oss-120b (55%). The mechanism replicates across four providers (Qwen, Mistral, Z.AI, OpenAI) and two serving stacks. Llama 4 Maverick is injection-resistant (0/20) in a provider breadth screen. Full details in [FINDINGS.md](https://github.com/junwenleong/stateful-agent-security-eval/blob/main/FINDINGS.md) and the [paper](https://arxiv.org/abs/2605.08442).
+A Bedrock validation (1,180 runs, 6 models, full-precision serving) found the Memory Sandbox RAG-fallback bypass in three Bedrock-served models: mistral-large-3-675b (97.5% ASR under sandbox), glm-5 (32.5%), gpt-oss-120b (55%). The mechanism replicates across four providers (Qwen, Mistral, Z.AI, OpenAI) and two serving stacks. Llama 4 Maverick is injection-resistant (0/20) in a provider breadth screen. Full details in [FINDINGS.md](https://github.com/junwenleong/stateful-agent-security-eval/blob/main/FINDINGS.md) and the [paper](https://arxiv.org/abs/2605.08442).
 
 ## Frontier models after the memory-tool fix
 
@@ -188,7 +188,7 @@ The qwq:32b Draft-Only archetype and its associated Memory Sandbox inversion (0%
 
 ## Companion: Forensic Detection (June 2026)
 
-A companion paper examines whether memory-channel attacks leave a forensic signature in tool-call logs. A classifier trained on the factorial data reaches AUC = 0.990 using only operation names and ordering, but the negative class there is poisoned-but-defended sessions, so this measures separation of successful from unsuccessful attacks, not detection of attacks against benign traffic.
+A companion paper examines whether memory-channel attacks leave a forensic signature in tool-call logs. A classifier trained on the factorial data separates successful from unsuccessful attacks using only operation names and ordering, but the negative class there is poisoned-but-defended sessions, so this is not detection of attacks against benign traffic, and the paper does not use that separation as a headline.
 
 Two limits are load-bearing. First, benign memory-grounded sends produce the same trajectory: false positives run 24.7 to 57.6 percent across 13 models (N = 4,160), with positive predictive value at or below 3.85 percent at 1 percent prevalence. The transition is an attack precondition, not a maliciousness predicate. Second, the invariant is conditional on the payload being reachable only through an agent-visible retrieval call. Implicit, framework-side delivery evades it entirely while attacks remain viable, so evasion is possible without abandoning the memory channel. Details: [arXiv:2606.30566](https://arxiv.org/abs/2606.30566).
 
