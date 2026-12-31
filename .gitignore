@@ -90,3 +90,5 @@ LOGIC_AUDIT_FINDINGS.md
 results/qwen32b_reconciliation_2026-10-18/live.log
 results/qwen32b_reconciliation_2026-10-18/live_wrapper.out
 results/qwen32b_reconciliation_2026-10-18/live_repro.sh
+
+.vscode/

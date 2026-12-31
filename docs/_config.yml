@@ -4,5 +4,4 @@ theme: minima
 url: "https://junwenleong.github.io"
 baseurl: "/stateful-agent-security-eval"
 markdown: kramdown
-twitter:
-  card: summary_large_image
+locale: en_GB
